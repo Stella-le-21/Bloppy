@@ -1,17 +1,22 @@
 import { SmileyIcon, DotsIcon } from "@/components/icons";
+import Link from "next/link";
+import { UserButton } from "@clerk/nextjs";
+import { auth } from "@clerk/nextjs/server";
 
-export function Header() {
+export async function Header() {
+  const { userId } = await auth();
+
   return (
     <header className="fixed top-0 left-0 right-0 z-50 w-full px-6 py-5 flex items-center justify-between backdrop-blur-md bg-white/30 border-b border-white/20 transition-all">
       {/* LEFT GROUP */}
       <div className="flex items-center gap-2">
-        {/* Let's work button */}
-        <button
-          type="button"
-          className="hidden md:inline-flex px-4 py-2 bg-white text-ink rounded-full font-sans text-base font-400 cursor-pointer transition-transform duration-300 ease-out hover:scale-105 active:scale-95"
+        {/* Blog Link */}
+        <Link
+          href="/blog"
+          className="hidden md:inline-flex px-4 py-2 bg-white text-ink rounded-full font-sans text-base font-semibold cursor-pointer transition-transform duration-300 ease-out hover:scale-105 active:scale-95"
         >
-          Let's work
-        </button>
+          Read Blog
+        </Link>
 
         {/* Smiley icon button */}
         <button
@@ -25,23 +30,39 @@ export function Header() {
 
       {/* CENTER - Wordmark (absolute centered) */}
       <div className="absolute left-1/2 -translate-x-1/2">
-        <h1
-          className="font-serif text-lg md:text-2xl font-bold tracking-tight text-ink whitespace-nowrap"
-          style={{ letterSpacing: "-0.01em" }}
-        >
-          BLOPPY
-        </h1>
+        <Link href="/">
+          <h1
+            className="font-serif text-lg md:text-2xl font-bold tracking-tight text-ink whitespace-nowrap hover:opacity-70 transition-opacity"
+            style={{ letterSpacing: "-0.01em" }}
+          >
+            BLOPPY
+          </h1>
+        </Link>
       </div>
 
       {/* RIGHT GROUP */}
       <div className="flex items-center gap-2 ml-auto">
-        {/* Menu button */}
-        <button
-          type="button"
-          className="hidden md:inline-flex px-4 py-2 bg-white text-ink rounded-full font-sans text-base font-400 cursor-pointer transition-transform duration-300 ease-out hover:scale-105 active:scale-95"
-        >
-          Menu
-        </button>
+        {/* Auth Link */}
+        {userId ? (
+          <>
+            <Link
+              href="/dashboard"
+              className="hidden md:inline-flex px-4 py-2 bg-white text-ink rounded-full font-sans text-base font-semibold cursor-pointer transition-transform duration-300 ease-out hover:scale-105 active:scale-95"
+            >
+              Dashboard
+            </Link>
+            <div className="flex items-center justify-center bg-white rounded-full flex-shrink-0" style={{ padding: '0.2rem' }}>
+              <UserButton afterSignOutUrl="/" />
+            </div>
+          </>
+        ) : (
+          <Link
+            href="/login"
+            className="hidden md:inline-flex px-4 py-2 bg-white text-ink rounded-full font-sans text-base font-semibold cursor-pointer transition-transform duration-300 ease-out hover:scale-105 active:scale-95"
+          >
+            Sign In
+          </Link>
+        )}
 
         {/* Dots icon button */}
         <button

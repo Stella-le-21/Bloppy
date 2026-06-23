@@ -9,7 +9,27 @@ import { CookieConsent } from "@/components/CookieConsent";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { CustomCursor } from "@/components/CustomCursor";
 
-export default function Home() {
+import { createClient } from "@/utils/supabase/server";
+
+export const revalidate = 0;
+
+export default async function Home() {
+  const supabase = await createClient();
+  const { data: posts } = await supabase
+    .from("posts")
+    .select("title, slug, category, image_url, created_at")
+    .eq("status", "published")
+    .order("created_at", { ascending: false })
+    .limit(3);
+
+  const { data: topPosts } = await supabase
+    .from("posts")
+    .select("title, slug, category, image_url, created_at, content")
+    .eq("status", "published")
+    // TODO: Change this to order by likes_count once the column is added
+    .order("created_at", { ascending: false })
+    .limit(4);
+
   return (
     <>
       <SmoothScroll />
@@ -19,8 +39,8 @@ export default function Home() {
         <Hero />
         <Facts />
         <StackedCardsCSS />
-        <Works />
-        <Insights />
+        <Works posts={topPosts || []} />
+        <Insights posts={posts || []} />
       </main>
       <Footer />
       <CookieConsent />

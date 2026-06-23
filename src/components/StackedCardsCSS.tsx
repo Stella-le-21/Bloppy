@@ -1,4 +1,6 @@
 "use client";
+import Link from "next/link";
+import { ArrowRightIcon } from "@/components/icons";
 
 type CardData = {
   title: string;
@@ -148,6 +150,21 @@ function Card({ card, index }: { card: CardData; index: number }) {
                 </li>
               ))}
             </ul>
+          </div>
+
+          {/* Action Button */}
+          <div className="mt-8 md:mt-auto pt-8">
+            <Link 
+              href={`/blog?category=${card.title}`}
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-full font-semibold transition-transform hover:scale-105 active:scale-95"
+              style={{
+                backgroundColor: card.text,
+                color: card.bg,
+              }}
+            >
+              Browse {card.title} Prompts
+              <ArrowRightIcon size="1em" />
+            </Link>
           </div>
         </div>
 

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
+import { ClerkProvider } from '@clerk/nextjs';
 
 // PP Mori — primary sans-serif (UI, body, bold display)
 const ppMori = localFont({
@@ -27,9 +28,9 @@ const nibPro = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Premium Branding for B2B Tech Scaleups | SERIOUS.BUSINESS",
+  title: "Bloppy — Your Everyday AI Sidekick",
   description:
-    "Premium branding agency for B2B tech scaleups. Brand strategy, visual identity, website and product design that make people smile.",
+    "Bloppy is your everyday AI sidekick. Discover 100+ prompt templates for Marketers, Founders, Admins, and Creators. Work smarter, not harder.",
 };
 
 export default function RootLayout({
@@ -38,10 +39,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${ppMori.variable} ${nibPro.variable}`}>
-      {/* suppressHydrationWarning: some browser extensions inject attributes on
-          <body> before hydration, which would otherwise trip a mismatch warning. */}
-      <body suppressHydrationWarning>{children}</body>
-    </html>
+    <ClerkProvider>
+      <html lang="en" className={`${ppMori.variable} ${nibPro.variable}`} suppressHydrationWarning>
+        <body suppressHydrationWarning>{children}</body>
+      </html>
+    </ClerkProvider>
   );
 }

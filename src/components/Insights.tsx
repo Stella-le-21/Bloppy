@@ -1,25 +1,7 @@
 "use client";
 
 import { useReveal } from "@/hooks/useReveal";
-import type { InsightArticle } from "@/types/content";
-
-const articles: InsightArticle[] = [
-  {
-    title: "The Ultimate ChatGPT Guide for Non-Techies",
-    category: "Knowledge",
-    image: "/images/article-messaging.jpg",
-  },
-  {
-    title: "How to Stop Sounding Like a Robot in Emails",
-    category: "Knowledge",
-    image: "/images/article-research.webp",
-  },
-  {
-    title: "5 AI Tools That Will Save You 10 Hours a Week",
-    category: "Knowledge",
-    image: "/images/article-rebranding.jpg",
-  },
-];
+import Link from "next/link";
 
 const clients = [
   "ChatGPT",
@@ -64,7 +46,7 @@ const awards: Award[] = [
   },
 ];
 
-export function Insights() {
+export function Insights({ posts = [] }: { posts?: any[] }) {
   const block1Ref = useReveal<HTMLDivElement>();
   const block2Ref = useReveal<HTMLDivElement>();
   const block3Ref = useReveal<HTMLDivElement>();
@@ -113,8 +95,8 @@ export function Insights() {
             gap: "1.5rem",
           }}
         >
-          {articles.map((article, idx) => (
-            <article key={idx} className="flex flex-col">
+          {posts.length > 0 ? posts.map((post, idx) => (
+            <Link href={`/blog/${post.slug}`} key={idx} className="flex flex-col group cursor-pointer">
               {/* Image */}
               <div
                 className="mb-4 overflow-hidden flex-shrink-0"
@@ -122,11 +104,12 @@ export function Insights() {
                   borderRadius: "1rem",
                   aspectRatio: "3 / 2",
                   marginBottom: "1.5rem",
+                  backgroundColor: "rgba(0,0,0,0.05)",
                 }}
               >
                 <img
-                  src={article.image}
-                  alt={article.title}
+                  src={post.image_url || "/images/article-messaging.jpg"}
+                  alt={post.title}
                   loading="lazy"
                   style={{
                     width: "100%",
@@ -134,13 +117,7 @@ export function Insights() {
                     objectFit: "cover",
                     transition: "transform 300ms ease-out",
                   }}
-                  className="hover:scale-104"
-                  onMouseEnter={(e) => {
-                    (e.target as HTMLImageElement).style.transform = "scale(1.04)";
-                  }}
-                  onMouseLeave={(e) => {
-                    (e.target as HTMLImageElement).style.transform = "scale(1)";
-                  }}
+                  className="group-hover:scale-105"
                 />
               </div>
 
@@ -150,24 +127,43 @@ export function Insights() {
                   fontSize: "1rem",
                   opacity: 0.7,
                   marginBottom: "0.75rem",
+                  textTransform: "uppercase",
+                  letterSpacing: "0.05em",
+                  fontWeight: 600,
                 }}
               >
-                {article.category}
+                {post.category || "AI Guide"}
               </div>
 
               {/* Title */}
               <h3
+                className="group-hover:opacity-70 transition-opacity"
                 style={{
                   fontSize: "1.5rem",
-                  fontWeight: 400,
+                  fontWeight: 600,
                   lineHeight: 1.2,
                   color: "var(--color-ink, #1e1e1e)",
                 }}
               >
-                {article.title}
+                {post.title}
               </h3>
-            </article>
-          ))}
+            </Link>
+          )) : (
+            <div className="col-span-full py-12 text-center font-serif text-xl opacity-60">
+              No articles published yet.
+            </div>
+          )}
+        </div>
+
+        {/* View All Button */}
+        <div className="mt-12 flex justify-center">
+          <Link
+            href="/blog"
+            className="inline-flex items-center justify-center px-8 py-4 bg-ink text-white rounded-full font-semibold transition-transform hover:scale-105 active:scale-95 text-lg"
+            style={{ backgroundColor: "var(--color-ink, #1e1e1e)", color: "var(--color-white, #ffffff)" }}
+          >
+            View All Articles
+          </Link>
         </div>
       </div>
 

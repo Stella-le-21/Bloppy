@@ -4,7 +4,6 @@ import { useReveal } from "@/hooks/useReveal";
 import { useEffect, useRef } from "react";
 
 const LINE_ONE = "Your Everyday".split(" ");
-const LINE_TWO = "AI Sidekick".split(" ");
 
 export function Hero() {
   const headlineRef = useReveal<HTMLHeadingElement>();
@@ -80,13 +79,6 @@ export function Hero() {
       >
         <span className="block font-semibold" style={{ fontWeight: 600 }}>
           {LINE_ONE.map((word) => (
-            <span key={word} className="split-word" style={wordStyle()}>
-              {word}&nbsp;
-            </span>
-          ))}
-        </span>
-        <span className="block font-serif font-normal" style={{ fontWeight: 400 }}>
-          {LINE_TWO.map((word) => (
             <span key={word} className="split-word" style={wordStyle()}>
               {word}&nbsp;
             </span>

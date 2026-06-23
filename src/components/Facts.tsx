@@ -25,10 +25,6 @@ const stats: Stat[] = [
     number: "100+",
     description: "Ready-to-use prompt templates for Marketers, Admins, and Founders",
   },
-  {
-    number: "24/7",
-    description: "Availability of your new AI assistant, never asking for a raise",
-  },
 ];
 
 export function Facts() {
