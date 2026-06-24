@@ -57,9 +57,16 @@ export default async function BlogPostDetail({ params }: { params: Promise<{ slu
           />
         </div>
 
-        <div className="prose prose-lg md:prose-xl font-serif text-ink opacity-90 max-w-none whitespace-pre-wrap">
-          {post.content}
-        </div>
+        <div
+          className="prose prose-lg md:prose-xl font-serif text-ink max-w-none
+            prose-headings:font-sans prose-headings:font-semibold prose-headings:tracking-tight
+            prose-a:text-ink prose-a:underline prose-a:decoration-ink/30 hover:prose-a:decoration-ink
+            prose-blockquote:border-l-4 prose-blockquote:border-ink/20 prose-blockquote:font-serif prose-blockquote:italic
+            prose-code:bg-black/5 prose-code:rounded prose-code:px-1.5 prose-code:py-0.5 prose-code:text-sm
+            prose-img:rounded-2xl prose-img:shadow-lg
+            [&_iframe]:w-full [&_iframe]:aspect-video [&_iframe]:rounded-2xl [&_iframe]:shadow-lg [&_iframe]:my-6"
+          dangerouslySetInnerHTML={{ __html: post.content || "" }}
+        />
       </article>
     </main>
   );

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import { Playfair_Display } from "next/font/google";
 import "./globals.css";
 import { ClerkProvider } from '@clerk/nextjs';
 
@@ -27,6 +28,14 @@ const nibPro = localFont({
   ],
 });
 
+// Playfair Display — brand wordmark (BLOPPY logo in navbar)
+const playfair = Playfair_Display({
+  variable: "--font-display",
+  subsets: ["latin"],
+  weight: ["700", "800", "900"],
+  display: "swap",
+});
+
 export const metadata: Metadata = {
   title: "Bloppy — Your Everyday AI Sidekick",
   description:
@@ -40,7 +49,7 @@ export default function RootLayout({
 }>) {
   return (
     <ClerkProvider>
-      <html lang="en" className={`${ppMori.variable} ${nibPro.variable}`} suppressHydrationWarning>
+      <html lang="en" className={`${ppMori.variable} ${nibPro.variable} ${playfair.variable}`} suppressHydrationWarning>
         <body suppressHydrationWarning>{children}</body>
       </html>
     </ClerkProvider>

@@ -32,8 +32,8 @@ export async function Header() {
       <div className="absolute left-1/2 -translate-x-1/2">
         <Link href="/">
           <h1
-            className="font-serif text-lg md:text-2xl font-bold tracking-tight text-ink whitespace-nowrap hover:opacity-70 transition-opacity"
-            style={{ letterSpacing: "-0.01em" }}
+            className="text-lg md:text-2xl font-bold tracking-tight text-ink whitespace-nowrap hover:opacity-70 transition-opacity"
+            style={{ fontFamily: "var(--font-display)", letterSpacing: "-0.01em" }}
           >
             BLOPPY
           </h1>

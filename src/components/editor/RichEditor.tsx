@@ -54,8 +54,9 @@ export function RichEditor({ onChange, initialContent = "" }: RichEditorProps) {
   const imageInputRef = useRef<HTMLInputElement>(null);
 
   const editor = useEditor({
+    immediatelyRender: true,
     extensions: [
-      StarterKit,
+      StarterKit.configure({ link: false }),
       Image.configure({ inline: false, allowBase64: true }),
       Youtube.configure({ controls: true, nocookie: true, modestBranding: true }),
       Link.configure({ openOnClick: false, autolink: true }),
@@ -109,27 +110,18 @@ export function RichEditor({ onChange, initialContent = "" }: RichEditorProps) {
     [editor]
   );
 
-  // ---- Image Upload ----
+  // ---- Image Upload (Base64) ----
   const handleImageUpload = useCallback(
-    async (e: React.ChangeEvent<HTMLInputElement>) => {
+    (e: React.ChangeEvent<HTMLInputElement>) => {
       const file = e.target.files?.[0];
       if (!file || !editor) return;
 
-      // Upload via API route
-      const formData = new FormData();
-      formData.append("file", file);
-
-      try {
-        const res = await fetch("/api/upload", { method: "POST", body: formData });
-        const { url, error } = await res.json();
-        if (url) {
-          editor.chain().focus().setImage({ src: url, alt: file.name }).run();
-        } else {
-          alert("Upload failed: " + (error || "Unknown error"));
-        }
-      } catch {
-        alert("Upload failed. Please try again.");
-      }
+      const reader = new FileReader();
+      reader.onload = () => {
+        const base64 = reader.result as string;
+        editor.chain().focus().setImage({ src: base64, alt: file.name }).run();
+      };
+      reader.readAsDataURL(file);
 
       e.target.value = "";
     },

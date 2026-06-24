@@ -1,4 +1,44 @@
 @import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+/* ---- Tiptap Editor Styles ---- */
+.ProseMirror {
+  outline: none;
+}
+.ProseMirror p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  color: rgba(30, 30, 30, 0.3);
+  pointer-events: none;
+  height: 0;
+}
+/* YouTube embed wrapper */
+.ProseMirror div[data-youtube-video] {
+  display: flex;
+  justify-content: center;
+  margin: 1.5rem 0;
+}
+.ProseMirror div[data-youtube-video] iframe {
+  width: 100%;
+  max-width: 720px;
+  aspect-ratio: 16 / 9;
+  border-radius: 1rem;
+  border: none;
+}
+/* Images in editor */
+.ProseMirror img {
+  max-width: 100%;
+  border-radius: 1rem;
+  margin: 1rem 0;
+}
+/* Code block */
+.ProseMirror pre {
+  background: rgba(0, 0, 0, 0.06);
+  border-radius: 0.75rem;
+  padding: 1rem 1.25rem;
+  font-size: 0.9em;
+  overflow-x: auto;
+}
 
 /*
   serious.business clone — design tokens
